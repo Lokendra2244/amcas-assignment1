@@ -1,0 +1,6 @@
+# built tools (env/build_tools.sh, env/build_gem5.sh) and generated results
+/tools/
+/results/
+/.venv/
+__pycache__/
+*.pyc

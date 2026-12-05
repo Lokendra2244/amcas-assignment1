@@ -1,0 +1,6 @@
+bfs_o3_mram <- m5out_stt_mram
+bfs_o3_sram <- m5out_sram_baseline
+bfs_timing_mram <- m5out_bfs_mram_timing
+bfs_timing_sram <- m5out_bfs_sram_timing
+sssp_o3_mram <- m5out_sssp_mram
+sssp_o3_sram <- m5out_sssp_sram

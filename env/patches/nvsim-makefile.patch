@@ -1,0 +1,13 @@
+diff --git a/Makefile b/Makefile
+index edb98a0..e8152e8 100644
+--- a/Makefile
++++ b/Makefile
+@@ -9,7 +9,7 @@ RM := rm -f
+ 
+ # define build options
+ # compile options
+-CXXFLAGS := -Wall
++CXXFLAGS := -std=c++11 -Wall -O3
+ # link options
+ LDFLAGS :=
+ # link librarires

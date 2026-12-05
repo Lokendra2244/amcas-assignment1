@@ -1,0 +1,54 @@
+diff -ru a/configs/common/CacheConfig.py b/configs/common/CacheConfig.py
+--- a/configs/common/CacheConfig.py
++++ b/configs/common/CacheConfig.py
+@@ -135,9 +135,26 @@
+             clk_domain=system.cpu_clk_domain, **_get_cache_opts("l2", options)
+         )
+ 
++        # AMCAS A1: L2 hit latency in cycles (from CACTI / NVSim)
++        if getattr(options, "l2_hit_latency", None):
++            system.l2.tag_latency = options.l2_hit_latency
++            system.l2.data_latency = options.l2_hit_latency
++            system.l2.response_latency = options.l2_hit_latency
++
+         system.tol2bus = L2XBar(clk_domain=system.cpu_clk_domain)
+         system.l2.cpu_side = system.tol2bus.mem_side_ports
+-        system.l2.mem_side = system.membus.cpu_side_ports
++        if getattr(options, "l2_trace", None):
++            # AMCAS A1: record the L2 miss stream (memory-side port) for Ramulator
++            system.l2_mon = CommMonitor()
++            system.l2.mem_side = system.l2_mon.cpu_side_port
++            system.l2_mon.mem_side_port = system.membus.cpu_side_ports
++            system.l2_trace = MemTraceProbe(
++                manager=[system.l2_mon],
++                trace_file=options.l2_trace,
++                trace_compress=True,
++            )
++        else:
++            system.l2.mem_side = system.membus.cpu_side_ports
+ 
+     if options.memchecker:
+         system.memchecker = MemChecker()
+diff -ru a/configs/common/Options.py b/configs/common/Options.py
+--- a/configs/common/Options.py
++++ b/configs/common/Options.py
+@@ -129,6 +129,19 @@
+                       speed""",
+     )
+ 
++    parser.add_argument(
++        "--l2-hit-latency",
++        type=int,
++        default=7,
++        help="L2 cache hit latency in cycles (tag, data and response)",
++    )
++    parser.add_argument(
++        "--l2-trace",
++        type=str,
++        default="",
++        help="Record the L2 memory-side packet trace to this file (.gz)",
++    )
++
+     # Memory Options
+     parser.add_argument(
+         "--list-mem-types",
