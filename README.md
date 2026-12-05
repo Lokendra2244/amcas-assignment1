@@ -1,6 +1,7 @@
 # AMCAS Assignment 1: Simulating Memory, Devices to Systems
 
-Reproduction package for the report in [report/REPORT.md](report/REPORT.md)
+Reproduction package for the report [report/REPORT.pdf](report/REPORT.pdf) (exported from its Obsidian
+source [report/REPORT.md](report/REPORT.md) on 2026-09-12)
 (ECE2.414 Advanced Memory Circuits and Systems, IIIT Hyderabad, Monsoon 2026; Lokendra Singh Kanawat, 2025702008).
 
 The design question is whether the 2 MB L2 cache should be SRAM or STT-MRAM. Five tools carry it from
@@ -111,7 +112,7 @@ partA_ngspice/    netlists and run.py        partB_cacti/      cache.cfg and run
 partC_nvsim/      cache.cfg, cells/, run.py  partD_ramulator/  l2miss.trace and run.py
 partE_gem5/       run.py, bin/ (GAPBS), outputs/ (report's gem5 stats)
 scripts/          shared helpers, report_values.json, compare_to_report.py, in_container.sh
-report/           REPORT.md and its figures
+report/           REPORT.pdf, its source REPORT.md, and the figures
 ```
 
 ## References
