@@ -34,7 +34,7 @@ check:                   ## compare results with the numbers printed in the repo
 	$(PY) scripts/compare_to_report.py
 
 tools:                   ## native build of ngspice, CACTI, NVSim, Ramulator, GAPBS into tools/
-	JOBS=$(JOBS) env/build_tools.sh
+	JOBS=$(JOBS) PYTHON=$(PY) env/build_tools.sh
 gem5:                    ## native build of gem5 into tools/gem5
 	JOBS=$(JOBS) env/build_gem5.sh
 venv:                    ## Python packages into .venv
